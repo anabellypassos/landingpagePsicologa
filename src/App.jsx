@@ -1,198 +1,198 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 
+const WHATSAPP = '5511999999999'; // número com DDD, só dígitos
+const waLink = (msg = 'Olá, Dra. Lúcia! Gostaria de agendar uma primeira conversa.') =>
+  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+const AREAS = [
+  { title: 'Ansiedade e estresse', text: 'Pensamentos acelerados, crises de ansiedade e a sobrecarga mental da rotina.' },
+  { title: 'Autoestima e relações', text: 'Autoconfiança, limites saudáveis e saída de relações de dependência emocional.' },
+  { title: 'Depressão e desânimo', text: 'Acolhimento para períodos longos de tristeza, vazio e falta de sentido.' },
+  { title: 'Transições e carreira', text: 'Mudanças de trabalho, perdas, luto e decisões difíceis.' },
+];
+
+const STEPS = [
+  { title: 'Você me chama no WhatsApp', text: 'Conte em poucas palavras o que te traz. Respondo em até um dia útil.' },
+  { title: 'Combinamos formato e horário', text: 'Online, por vídeo, ou presencial no consultório. Você escolhe.' },
+  { title: 'Primeira conversa', text: 'Cinquenta minutos para entender sua história e decidirmos juntos os próximos passos.' },
+];
+
+const QUOTES = [
+  { text: 'As sessões foram um divisor de águas. Consegui lidar melhor com a ansiedade e voltei a ter tranquilidade no trabalho.', who: 'Mariana S.', how: 'atendimento online' },
+  { text: 'Desde o primeiro encontro me senti ouvida e compreendida de verdade.', who: 'Carlos E.', how: 'atendimento presencial' },
+  { text: 'Profissional humana e pontual. Me ajudou num momento muito delicado de mudança.', who: 'Juliana R.', how: 'atendimento online' },
+];
+
+const WaIcon = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.8c0 2.4.7 4.6 1.9 6.5L3.6 28.5l6.4-1.7a12.6 12.6 0 0 0 6 1.5c6.9 0 12.5-5.5 12.5-12.3S22.9 3.5 16 3.5Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+    <path d="M12.2 9.8c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.9c.2.3 2.6 4.1 6.4 5.6 3.2 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.7-.4l-2.6-1.3c-.3-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.7l.6-.7c.2-.2.3-.4.4-.6.1-.3.1-.5 0-.7l-1.2-2.9Z" fill="currentColor" />
+  </svg>
+);
+
 export default function App() {
-  const whatsappNumber = "5511999999999"; // Coloque seu número aqui com DDD
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=Olá,%20Dra.%20Lúcia!%20Gostaria%20de%20agendar%20uma%20consulta.`;
+  const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 10);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+
+  const close = () => setMenu(false);
 
   return (
-    <div className="landing-page">
-      {/* HEADER / NAVEGAÇÃO */}
-      <header className="site-header">
-        <div className="container nav-container">
-          <a href="#" className="brand-logo">
-            Dra. Lúcia Rodrigues
-            <span>Psicóloga Clínica • CRP 00/00000</span>
+    <>
+      <header className={`top ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="wrap top-row">
+          <a href="#inicio" className="brand" onClick={close}>
+            <span className="brand-name">Lúcia Rodrigues</span>
+            <span className="brand-sub">Psicóloga clínica, CRP 00/00000</span>
           </a>
-          <nav className="nav-links">
-            <a href="#sobre">Sobre Mim</a>
-            <a href="#especialidades">Especialidades</a>
-            <a href="#depoimentos">Depoimentos</a>
+          <nav className={`nav ${menu ? 'is-open' : ''}`} aria-label="Menu principal">
+            <a href="#sobre" onClick={close}>Sobre</a>
+            <a href="#atuacao" onClick={close}>Áreas de atuação</a>
+            <a href="#como-funciona" onClick={close}>Como funciona</a>
+            <a href="#relatos" onClick={close}>Relatos</a>
+            <a href={waLink()} className="btn btn-dark nav-cta" target="_blank" rel="noreferrer" onClick={close}>Agendar conversa</a>
           </nav>
-          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-cta header-btn">
-            Agendar Sessão
-          </a>
+          <button className="menu-btn" type="button" aria-expanded={menu} aria-label={menu ? 'Fechar menu' : 'Abrir menu'} onClick={() => setMenu((m) => !m)}>
+            <span /><span />
+          </button>
         </div>
       </header>
 
-      {/* HERO SECTION COM FOTO DE BACKGROUND */}
-      <section className="hero-section">
-        <div className="container">
-          <div className="hero-content">
-            <div className="hero-badges-wrapper">
-              <span className="badge-tag">Atendimento Presencial & Online</span>
-              <span className="hero-badge-pill">Espaço acolhedor e sigiloso</span>
+      <main>
+        <section className="hero" id="inicio">
+          <div className="wrap hero-grid">
+            <div className="hero-text">
+              <p className="hero-kicker">Psicoterapia para jovens e adultos, online e presencial</p>
+              <h1>Um lugar seguro para entender o que você sente.</h1>
+              <p className="lead">
+                Cuidar da saúde emocional é abrir espaço para viver com mais leveza, equilíbrio e confiança.
+                A gente começa por uma conversa, no seu tempo.
+              </p>
+              <div className="hero-actions">
+                <a href={waLink()} className="btn btn-dark" target="_blank" rel="noreferrer">
+                  <WaIcon /> Agendar primeira conversa
+                </a>
+                <a href="#como-funciona" className="link-arrow">Como funciona</a>
+              </div>
             </div>
+            <figure className="hero-photo">
+              <img src="/img/lucia-sessao-retrato.webp" alt="Dra. Lúcia Rodrigues ouvindo uma paciente durante a sessão" width="1000" height="1500" fetchPriority="high" />
+            </figure>
+          </div>
 
-            <h1 className="hero-title">
-              Ajudamos você a lidar com suas <em>emoções e desafios</em> em um espaço seguro.
-            </h1>
-            <p className="hero-subtitle">
-              Cuidar da sua saúde emocional é investir em um futuro com mais leveza, equilíbrio e autoconfiança.
-            </p>
-            <div className="hero-actions">
-              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-cta">
-                Agende sua Sessão
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <div className="wrap facts">
+            <div>
+              <h2>Sigilo</h2>
+              <p>Atendimento conforme o Código de Ética do Conselho Federal de Psicologia.</p>
+            </div>
+            <div>
+              <h2>Online ou presencial</h2>
+              <p>Sessões por vídeo de onde você estiver, ou no consultório.</p>
+            </div>
+            <div>
+              <h2>Base em evidências</h2>
+              <p>Métodos estudados e validados, explicados de forma simples.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="about" id="sobre">
+          <div className="wrap about-grid">
+            <figure className="about-photo">
+              <img src="/img/lucia-consultorio.webp" alt="Sofá e mesa de centro no consultório" width="1400" height="745" loading="lazy" />
+              <figcaption>O consultório, para quem prefere o atendimento presencial.</figcaption>
+            </figure>
+            <div className="about-text">
+              <h2 className="h2">Sou a Lúcia.</h2>
+              <p>
+                Sou psicóloga clínica e acompanho pessoas que buscam clareza, querem lidar melhor com a ansiedade
+                ou recuperar a autoestima.
+              </p>
+              <p>
+                Minha escuta é sem julgamentos. Cada história é única, então o trabalho também é: juntos, encontramos
+                ferramentas práticas para o seu dia a dia.
+              </p>
+              <a href={waLink('Olá, Dra. Lúcia! Tenho algumas dúvidas antes de agendar.')} className="link-arrow" target="_blank" rel="noreferrer">
+                Tirar dúvidas pelo WhatsApp
               </a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FAIXA DE BENEFÍCIOS */}
-      <section className="benefits-bar">
-        <div className="container benefits-grid">
-          <div className="benefit-item">
-            <h4>Sigilo Ético Absoluto</h4>
-            <p>Conformidade total com o código de ética do CFP.</p>
+        <section className="areas" id="atuacao">
+          <div className="wrap areas-grid">
+            <div className="areas-head">
+              <h2 className="h2">Áreas de atuação</h2>
+              <img src="/img/lucia-anotacoes.webp" alt="Psicóloga fazendo anotações durante a sessão" width="1400" height="934" loading="lazy" />
+            </div>
+            <dl className="areas-list">
+              {AREAS.map((a) => (
+                <div key={a.title}>
+                  <dt>{a.title}</dt>
+                  <dd>{a.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="benefit-item">
-            <h4>Online ou Presencial</h4>
-            <p>Sessões de onde você estiver com total conforto.</p>
-          </div>
-          <div className="benefit-item">
-            <h4>Abordagem Baseada em Evidências</h4>
-            <p>Metodologias práticas e validadas cientificamente.</p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* SEÇÃO SOBRE MIM */}
-      <section className="about-section" id="sobre">
-        <div className="container about-grid">
-          <div className="about-image-wrap">
-            <img 
-              src="/foto-sobre.png" 
-              alt="Acolhimento da Dra. Lúcia Rodrigues"
-              className="about-img"
-              onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80'; }}
-            />
+        <section className="steps" id="como-funciona">
+          <div className="wrap">
+            <h2 className="h2">Como funciona</h2>
+            <ol className="steps-list">
+              {STEPS.map((s, i) => (
+                <li key={s.title}>
+                  <span className="step-n" aria-hidden="true">{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="about-text">
-            <span className="section-tag">Sobre Mim</span>
-            <h2 className="section-title">Dra. Lúcia Rodrigues</h2>
-            <p className="about-desc">
-              Sou psicóloga clínica com vasta experiência no auxílio de pessoas que buscam clareza, superação da ansiedade e resgate de sua autoestima.
-            </p>
-            <p className="about-desc">
-              Minha abordagem é humanizada e personalizada. Entendo que cada história de vida é única, e meu objetivo é oferecer uma escuta sem julgamentos para que você encontre ferramentas práticas para o seu dia a dia.
-            </p>
-            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-secondary" style={{ marginTop: '20px' }}>
-              Tirar Dúvidas pelo WhatsApp
+        </section>
+
+        <section className="quotes" id="relatos">
+          <div className="wrap">
+            <h2 className="h2">O que dizem os pacientes</h2>
+            <div className="quotes-grid">
+              {QUOTES.map((q) => (
+                <figure key={q.who}>
+                  <blockquote>{q.text}</blockquote>
+                  <figcaption><strong>{q.who}</strong>, {q.how}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="closing">
+          <div className="wrap closing-inner">
+            <h2>O próximo passo é uma conversa.</h2>
+            <p>Me chame no WhatsApp e encontramos o melhor horário para você.</p>
+            <a href={waLink()} className="btn btn-light" target="_blank" rel="noreferrer">
+              <WaIcon /> Agendar pelo WhatsApp
             </a>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* SEÇÃO ESPECIALIDADES */}
-    {/* SEÇÃO ESPECIALIDADES */}
-      <section className="services-section" id="especialidades">
-        <div className="container">
-          <div className="section-header-center">
-            <span className="badge-tag">Nossos Serviços</span>
-            <h2 className="services-title">Áreas de Atuação</h2>
-          </div>
-
-          <div className="services-layout">
-            {/* CARDS DISPOSTOS DE 2 EM 2 (ESQUERDA) */}
-            <div className="services-cards-grid">
-              <div className="service-card">
-                <h3>Ansiedade & Estresse</h3>
-                <p>Manejo de pensamentos acelerados, crises de ansiedade e sobrecarga mental da rotina.</p>
-              </div>
-
-              <div className="service-card">
-                <h3>Autoestima & Relações</h3>
-                <p>Desenvolvimento da autoconfiança, imposição de limites saudáveis e superação de dependência emocional.</p>
-              </div>
-
-              <div className="service-card">
-                <h3>Depressão & Vazio</h3>
-                <p>Acolhimento especializado para momentos de desânimo prolongado e resgate do sentido da vida.</p>
-              </div>
-
-              <div className="service-card">
-                <h3>Transições & Carreira</h3>
-                <p>Suporte em momentos de mudança profissional, perdas, luto e decisões cruciais.</p>
-              </div>
-            </div>
-
-            {/* FOTO DO LADO DIREITO */}
-            <div className="services-image-container">
-              <img 
-                src="/foto-sessao.jpg" 
-                alt="Psicoterapia e acolhimento"
-                className="services-img"
-                onError={(e) => { 
-                  e.target.src = 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80'; 
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO DEPOIMENTOS */}
-      <section className="testimonials-section" id="depoimentos">
-        <div className="container">
-          <div className="section-header-center">
-            <span className="section-tag">Depoimentos</span>
-            <h2 className="section-title">O que dizem os pacientes</h2>
-          </div>
-          <div className="testimonials-grid">
-            <div className="testimonial-card">
-              <p>"As sessões com a Dra. Lúcia foram um divisor de águas. Consegui controlar minha ansiedade e retomar a tranquilidade no trabalho."</p>
-              <span>— Mariana S., Paciente Online</span>
-            </div>
-            <div className="testimonial-card">
-              <p>"O acolhimento é impecável. Desde o primeiro encontro me senti ouvida e compreendida de verdade."</p>
-              <span>— Carlos E., Paciente Presencial</span>
-            </div>
-            <div className="testimonial-card">
-              <p>"Profissional extremamente humana e pontual. Me ajudou em um momento muito delicado de transição de vida."</p>
-              <span>— Juliana R., Paciente Online</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* BANNER FINAL COM CTA */}
-      <section className="cta-banner">
-        <div className="container cta-container">
-          <h2 className="cta-title">Seu próximo passo é simples.</h2>
-          <p className="cta-desc">
-            Agende uma primeira conversa para alinharmos seus objetivos e encontrarmos o melhor horário para você.
-          </p>
-          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-cta">
-            Agendar Consulta pelo WhatsApp
-          </a>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="site-footer">
-        <div className="container">
-          <p>© {new Date().getFullYear()} Dra. Lúcia Rodrigues • CRP 00/00000. Todos os direitos reservados.</p>
+      <footer className="foot">
+        <div className="wrap foot-row">
+          <span>© {new Date().getFullYear()} Lúcia Rodrigues, psicóloga clínica. CRP 00/00000.</span>
+          <a href="https://site.cfp.org.br/" target="_blank" rel="noreferrer">Conselho Federal de Psicologia</a>
         </div>
       </footer>
 
-      {/* WHATSAPP FLUTUANTE */}
-      <a href={whatsappUrl} target="_blank" rel="noreferrer" className="whatsapp-floating" aria-label="WhatsApp">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.073.377-.044c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-        </svg>
+      <a href={waLink()} className="wa-float" target="_blank" rel="noreferrer" aria-label="Conversar no WhatsApp">
+        <WaIcon size={28} />
       </a>
-    </div>
+    </>
   );
 }
